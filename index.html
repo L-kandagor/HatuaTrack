@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatua Track 🐾</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+   <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+
+        <header>
+            <div class="brand">
+                <svg class="puppy-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="22" cy="38" rx="14" ry="20" fill="#c4895a" transform="rotate(-15 22 38)" />
+                    <ellipse cx="78" cy="38" rx="14" ry="20" fill="#c4895a" transform="rotate(15 78 38)" />
+                    <ellipse cx="22" cy="40" rx="9" ry="14" fill="#d4a96a" transform="rotate(-15 22 40)" />
+                    <ellipse cx="78" cy="40" rx="9" ry="14" fill="#d4a96a" transform="rotate(15 78 40)" />
+                    <ellipse cx="50" cy="54" rx="35" ry="32" fill="#d4a96a" />
+                    <ellipse cx="50" cy="36" rx="18" ry="12" fill="#c4895a" opacity=".6" />
+                    <circle cx="37" cy="50" r="7" fill="#fff" />
+                    <circle cx="63" cy="50" r="7" fill="#fff" />
+                    <circle cx="39" cy="51" r="4.5" fill="#3d2a1a" />
+                    <circle cx="65" cy="51" r="4.5" fill="#3d2a1a" />
+                    <circle cx="40.5" cy="49.5" r="1.5" fill="#fff" />
+                    <circle cx="66.5" cy="49.5" r="1.5" fill="#fff" />
+                    <ellipse cx="50" cy="64" rx="8" ry="5.5" fill="#8b5e3c" />
+                    <ellipse cx="48" cy="62.5" rx="2.5" ry="1.5" fill="#fff" opacity=".4" />
+                    <path d="M44 69 Q50 75 56 69" stroke="#8b5e3c" stroke-width="2" fill="none"
+                        stroke-linecap="round" />
+                    <ellipse cx="30" cy="62" rx="7" ry="4" fill="#e8a0a0" opacity=".4" />
+                    <ellipse cx="70" cy="62" rx="7" ry="4" fill="#e8a0a0" opacity=".4" />
+                </svg>
+                <div>
+                    <div class="brand-name">Hatua Track</div>
+                    <div class="brand-sub">🐾 Your goal buddy</div>
+                </div>
+            </div>
+            <div class="mood-card">
+                <div class="mood-dog" id="mood-dog">🐶</div>
+                <div class="mood-xp">
+                    <div class="xp-track">
+                        <div class="xp-fill" id="xp-fill" style="width:0%"></div>
+                    </div>
+                    <div class="xp-num" id="xp-num">Lv.1</div>
+                </div>
+                <div class="mood-label" id="mood-label">Sleepy pup</div>
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-icon">🎾</div>
+                <div class="stat-num" id="s-goals" style="color:var(--accent)">0</div>
+                <div class="stat-lbl">Tricks</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">🦴</div>
+                <div class="stat-num" id="s-habits" style="color:var(--brown-l)">0</div>
+                <div class="stat-lbl">Daily Walks</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">🐾</div>
+                <div class="stat-num" id="s-streak" style="color:var(--green)">0</div>
+                <div class="stat-lbl">Best Streak</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">☀️</div>
+                <div class="stat-num" id="s-today" style="color:var(--blue)">0%</div>
+                <div class="stat-lbl">Today</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('goals')">🎾 Tricks to Learn</button>
+            <button class="tab" onclick="switchTab('habits')">🦴 Daily Walks</button>
+            <button class="tab" onclick="switchTab('review')">📊 Pup Stats</button>
+        </div>
+
+        <div id="panel-goals" class="panel active">
+            <div class="sec-head">
+                <div class="sec-title">🎾 Tricks to Learn</div>
+                <button class="add-btn" onclick="openModal('goal')">+ New Trick</button>
+            </div>
+            <div class="goals-grid" id="goals-grid"></div>
+        </div>
+
+        <div id="panel-habits" class="panel">
+            <div class="sec-head">
+                <div class="sec-title">🦴 Daily Walks</div>
+                <button class="add-btn" onclick="openModal('habit')">+ New Walk</button>
+            </div>
+            <div class="habits-list" id="habits-list"></div>
+        </div>
+
+        <div id="panel-review" class="panel">
+            <div class="sec-head">
+                <div class="sec-title">📊 Pup Stats</div>
+            </div>
+            <div class="review-cols">
+                <div class="r-card">
+                    <div class="r-title">🗓️ This Month</div>
+                    <div id="cal-wrap"></div>
+                </div>
+                <div class="r-card">
+                    <div class="r-title">🏅 30-Day Rates</div>
+                    <div id="rates-wrap"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <div class="modal-title" id="modal-title"></div>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-save" onclick="saveItem()">Save 🐾</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"> </script>
+</body>
+
+</html>
